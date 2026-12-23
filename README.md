@@ -290,6 +290,7 @@ The project contains several scripts.
 ## install-apache.sh
 
 Installs:
+bash install-apache.sh
 
 ```text
 Apache
@@ -303,6 +304,8 @@ It also enables the Apache modules required for PHP-FPM and WordPress.
 ---
 
 ## install-wordpress.sh
+
+bash install-wordpress.sh
 
 Downloads WordPress from WordPress.org.
 
