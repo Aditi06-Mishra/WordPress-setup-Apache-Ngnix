@@ -11,7 +11,11 @@ APACHE_CONF="/etc/apache2/sites-available/wordpress.conf"
 
 echo "[1/5] Creating Apache VirtualHost..."
 
-sudo tee "${APACHE_CONF}" > /dev/null <<EOF
+sudo tee "${APACHE_CONF}" > /dev/null
+PHP_VERSION=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
+PHP_FPM_SOCKET="/run/php/php${PHP_VERSION}-fpm.sock"
+
+echo "PHP-FPM socket: ${PHP_FPM_SOCKET}" <<EOF
 <VirtualHost *:80>
 
     ServerName localhost
@@ -25,7 +29,7 @@ sudo tee "${APACHE_CONF}" > /dev/null <<EOF
     </Directory>
 
     <FilesMatch "\.php$">
-        SetHandler "proxy:unix:/run/php/php-fpm.sock|fcgi://localhost/"
+        SetHandler "proxy:unix:${PHP_FPM_SOCKET}|fcgi://localhost/"
     </FilesMatch>
 
     ErrorLog \${APACHE_LOG_DIR}/wordpress_error.log
