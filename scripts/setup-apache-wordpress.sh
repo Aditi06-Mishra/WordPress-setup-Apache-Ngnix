@@ -9,23 +9,23 @@ echo " Apache + WordPress Complete Setup"
 echo "======================================"
 
 echo
-echo "[1/4] Installing Apache and PHP..."
+echo "[1/5] Installing Apache and PHP..."
 sudo bash "${SCRIPT_DIR}/install-apache.sh"
 
 echo
-echo "[2/4] Installing WordPress..."
+echo "[2/5] Installing WordPress..."
 sudo bash "${SCRIPT_DIR}/install-wordpress.sh"
 
 echo
-echo "[3/4] Setting up WordPress database..."
+echo "[3/5] Setting up WordPress database..."
 sudo bash "${SCRIPT_DIR}/setup-wordpress-database.sh"
 
 echo
-echo "[4/4] Configuring WordPress..."
+echo "[4/5] Configuring WordPress..."
 sudo bash "${SCRIPT_DIR}/configure-wordpress.sh"
 
 echo
-echo "Configuring Apache VirtualHost..."
+echo "[5/5]Configuring Apache VirtualHost..."
 sudo bash "${SCRIPT_DIR}/configure-apache-vhost.sh"
 
 echo
