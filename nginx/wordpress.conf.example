@@ -1,0 +1,28 @@
+# WordPress Nginx Server Block Configuration
+# Replace mywebsite.com with your actual domain.
+
+server {
+    listen 80;
+    listen [::]:80;
+
+    server_name mywebsite.com www.mywebsite.com;
+
+    root /var/www/wordpress/public;
+    index index.php index.html;
+
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ /\.ht {
+        deny all;
+    }
+
+    access_log /var/log/nginx/wordpress_access.log;
+    error_log /var/log/nginx/wordpress_error.log;
+}
