@@ -9,13 +9,15 @@ echo "======================================"
 WEB_ROOT="/var/www/wordpress"
 APACHE_CONF="/etc/apache2/sites-available/wordpress.conf"
 
-echo "[1/5] Creating Apache VirtualHost..."
-
-sudo tee "${APACHE_CONF}" > /dev/null
 PHP_VERSION=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
 PHP_FPM_SOCKET="/run/php/php${PHP_VERSION}-fpm.sock"
 
-echo "PHP-FPM socket: ${PHP_FPM_SOCKET}" <<EOF
+echo "PHP-FPM socket: ${PHP_FPM_SOCKET}"
+
+echo "[1/5] Creating Apache VirtualHost..."
+
+sudo tee "${APACHE_CONF}" > /dev/null <<EOF
+
 <VirtualHost *:80>
 
     ServerName localhost
@@ -23,19 +25,27 @@ echo "PHP-FPM socket: ${PHP_FPM_SOCKET}" <<EOF
     DocumentRoot ${WEB_ROOT}
 
     <Directory ${WEB_ROOT}>
+
         Options FollowSymLinks
+
         AllowOverride All
+
         Require all granted
+
     </Directory>
 
     <FilesMatch "\.php$">
+
         SetHandler "proxy:unix:${PHP_FPM_SOCKET}|fcgi://localhost/"
+
     </FilesMatch>
 
     ErrorLog \${APACHE_LOG_DIR}/wordpress_error.log
+
     CustomLog \${APACHE_LOG_DIR}/wordpress_access.log combined
 
 </VirtualHost>
+
 EOF
 
 echo "[2/5] Enabling Apache modules..."
