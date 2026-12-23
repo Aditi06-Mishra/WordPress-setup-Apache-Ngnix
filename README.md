@@ -668,13 +668,13 @@ cd ~/WordPress-setup-Apache-Ngnix
 Check the Nginx configuration file:
 
 ```bash
-cat nginx/wordpress.conf
+cat nginx/wordpress.conf.example
 ```
 
 Copy the repository configuration into Nginx:
 
 ```bash
-sudo cp nginx/wordpress.conf /etc/nginx/sites-available/wordpress.conf
+sudo cp nginx/wordpress.conf.example /etc/nginx/sites-available/wordpress.conf
 ```
 
 Create the enabled-site symlink:
